@@ -181,9 +181,9 @@ run_self_update() {
 
   # Download new version
   log "Downloading latest version..."
-  if ! curl -sLo $SCR_NAME_EXEC.tmp https://raw.githubusercontent.com/inotia00/rvx-builder/main/android-interface.sh ; then
+  if ! curl -sLo $SCR_NAME_EXEC.tmp https://raw.githubusercontent.com/inotia00/rvx-builder/revanced-extended/android-interface.sh ; then
     log "Failed: Error while trying to download new version!"
-    log "File requested: https://raw.githubusercontent.com/inotia00/rvx-builder/main/android-interface.sh"
+    log "File requested: https://raw.githubusercontent.com/inotia00/rvx-builder/revanced-extended/android-interface.sh"
     exit 1
   fi
   log "Done."
