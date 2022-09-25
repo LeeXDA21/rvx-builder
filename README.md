@@ -1,4 +1,4 @@
-# ReVanced Builder
+# ReVanced Builder 
 
 This project will allow you to download the APK of any of the [officially supported](https://github.com/revanced/revanced-patches#-patches) apps and build ReVanced easily!
 
