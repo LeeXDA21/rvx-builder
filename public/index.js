@@ -187,7 +187,7 @@ function openAbout() {
 }
 
 function openGitHub() {
-  window.open('https://github.com/reisxd/revanced-builder', '_blank');
+  window.open('https://github.com/inotia00/rvx-builder', '_blank');
 }
 
 /**
@@ -448,7 +448,7 @@ ws.onmessage = (msg) => {
       document.getElementById('container').innerHTML += `
       <dialog>
       <span>Your current version of Builder is not up to date.<br>Do you want to update to ${message.builderVersion}?</span>
-      <div class="buttonContainer"><button class="highlighted" onclick="window.open('https://github.com/reisxd/revanced-builder/releases/latest', '_blank'); document.getElementById('container').removeChild(document.getElementsByTagName('dialog')[0]);">Yes</button> <button onclick="document.getElementById('container').removeChild(document.getElementsByTagName('dialog')[0]);">No</button></div></dialog>`;
+      <div class="buttonContainer"><button class="highlighted" onclick="window.open('https://github.com/inotia00/rvx-builder/releases/latest', '_blank'); document.getElementById('container').removeChild(document.getElementsByTagName('dialog')[0]);">Yes</button> <button onclick="document.getElementById('container').removeChild(document.getElementsByTagName('dialog')[0]);">No</button></div></dialog>`;
       break;
     case 'multipleDevices':
       location.href = '/devices';
