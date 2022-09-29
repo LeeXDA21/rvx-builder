@@ -7,7 +7,7 @@ const currentVersion = 'v3.4.11';
  */
 module.exports = async function checkForUpdates(ws) {
   const builderVersion = (
-    await getDownloadLink({ owner: 'reisxd', repo: 'revanced-builder' })
+    await getDownloadLink({ owner: 'inotia00', repo: 'rvx-builder' })
   ).version;
 
   if (builderVersion !== currentVersion)

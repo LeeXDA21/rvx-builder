@@ -3,8 +3,8 @@
 This is simple enough,
 
 ```bash
-git clone https://github.com/reisxd/revanced-builder.git
-cd revanced-builder
+git clone -b dev https://github.com/inotia00/rvx-builder.git
+cd rvx-builder
 npm i
 node .
 ```
@@ -16,8 +16,8 @@ Note that you need [git](https://git-scm.com/downloads) and [NodeJS >= 16](https
 This is also simple,
 
 ```bash
-git clone https://github.com/reisxd/revanced-builder.git
-cd revanced-builder
+git clone -b dev https://github.com/inotia00/rvx-builder.git
+cd rvx-builder
 npm i
 npx pkg -t linux-x64,macos-x64,win-x64 -C GZip .
 ```
