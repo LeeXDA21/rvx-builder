@@ -1,7 +1,7 @@
 const { spawn } = require('node:child_process');
 const { version } = require('node:os');
 const { rmSync, renameSync } = require('node:fs');
-const { join } = require('node:path');
+const { join, sep: separator } = require('node:path');
 
 const exec = require('../utils/promisifiedExec.js');
 
@@ -17,7 +17,7 @@ async function mount(ws) {
     case 'youtube':
       pkg = 'com.google.android.youtube';
       break;
-    case 'music':
+    case 'youtube.music':
       pkg = 'com.google.android.apps.youtube.music';
   }
 
@@ -38,13 +38,15 @@ async function afterBuild(ws) {
   rmSync('revanced-cache', { recursive: true, force: true });
   outputName();
   renameSync(
-    join('revanced', 'revanced.apk'),
-    join('revanced', global.outputName)
+    join(global.revancedDir, 'revanced.apk'),
+    join(global.revancedDir, global.outputName)
   );
 
   if (!global.jarNames.isRooted && process.platform === 'android') {
     await exec(
-      `cp revanced/${global.outputName} /storage/emulated/0/${global.outputName}`
+      `cp ${join(global.revancedDir, global.outputName)} /storage/emulated/0/${
+        global.outputName
+      }`
     );
     await exec(`cp ${global.jarNames.microG} /storage/emulated/0/microg.apk`);
 
@@ -76,7 +78,7 @@ async function reinstallReVanced() {
       if (!global.jarNames.isRooted)
         pkgNameToGetUninstalled = 'app.revanced.android.youtube';
       break;
-    case 'music':
+    case 'youtube.music':
       if (!global.jarNames.isRooted)
         pkgNameToGetUninstalled = 'app.revanced.android.apps.youtube.music';
       break;
@@ -97,7 +99,10 @@ async function reinstallReVanced() {
     `adb -s ${global.jarNames.deviceID} uninstall ${pkgNameToGetUninstalled}`
   );
   await exec(
-    `adb -s ${global.jarNames.deviceID} install revanced/${global.outputName}`
+    `adb -s ${global.jarNames.deviceID} install ${join(
+      global.revancedDir,
+      global.outputName
+    )}`
   );
 }
 
@@ -109,7 +114,7 @@ function outputName() {
     case 'youtube':
       part2 = 'YouTube';
       break;
-    case 'music':
+    case 'youtube.music':
       part2 = 'YouTube_Music';
       break;
     case 'frontpage':
@@ -126,11 +131,13 @@ function outputName() {
   const part3 = global?.apkInfo?.version ? `v${global.apkInfo.version}` : '';
   const part4 = global?.apkInfo?.arch;
   const part5 = `cli_${global.jarNames.cli
-    .split('/')[2]
+    .split(separator)
+    .at(-1)
     .replace('revanced-cli-', '')
     .replace('.jar', '')}`;
   const part6 = `patches_${global.jarNames.patchesJar
-    .split('/')[2]
+    .split(separator)
+    .at(-1)
     .replace('revanced-patches-', '')
     .replace('.jar', '')}`;
 
@@ -182,14 +189,14 @@ module.exports = async function patchApp(ws) {
     './revanced-cache',
     '--experimental',
     '-a',
-    `./revanced/${global.jarNames.selectedApp}.apk`,
+    `${join(global.revancedDir, global.jarNames.selectedApp)}.apk`,
     '-o',
-    './revanced/revanced.apk'
+    join(global.revancedDir, 'revanced.apk')
   ];
 
   if (process.platform === 'android') {
     args.push('--custom-aapt2-binary');
-    args.push('revanced/aapt2');
+    args.push(join(global.revancedDir, 'aapt2'));
   }
 
   if (global.jarNames.patch.integrations) {

@@ -1,3 +1,5 @@
+const { join: joinPath } = require('node:path');
+
 const fetch = require('node-fetch');
 const { load } = require('cheerio');
 const { dloadFromURL } = require('./FileDownloader.js');
@@ -17,7 +19,7 @@ async function downloadApp(ws) {
         `https://www.apkmirror.com/apk/google-inc/youtube/youtube-${apkMirrorVersionArg}-release/`
       );
       break;
-    case 'music':
+    case 'youtube.music':
       versionDownload = await fetch(
         `https://www.apkmirror.com/apk/google-inc/youtube-music/youtube-music-${apkMirrorVersionArg}-release/`
       );
@@ -59,7 +61,7 @@ async function downloadApp(ws) {
   const $ = load(versionDownloadList);
 
   const dlLink =
-    arch && global.jarNames.selectedApp === 'music'
+    arch && global.jarNames.selectedApp === 'youtube.music'
       ? $(`div:contains("${arch}")`)
           .parent()
           .children('div[class^="table-cell rowheight"]')
@@ -74,6 +76,14 @@ async function downloadApp(ws) {
           .first()
           .attr('href');
 
+  if (!dlLink) {
+    return ws.send(
+      JSON.stringify({
+        event: 'error',
+        error: `The version ${version} does not have an APK available, please use an older version.`
+      })
+    );
+  }
   const downloadLinkPage = await fetch(
     `https://www.apkmirror.com${dlLink}`
   ).then((res) => res.text());
@@ -91,7 +101,7 @@ async function downloadApp(ws) {
 
   await dloadFromURL(
     `https://www.apkmirror.com${apkLink}`,
-    `./revanced/${global.jarNames.selectedApp}.apk`,
+    `${joinPath(global.revancedDir, global.jarNames.selectedApp)}.apk`,
     ws
   );
 

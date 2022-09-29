@@ -1,4 +1,4 @@
-const { existsSync, readFileSync, writeFileSync } = require('node:fs');
+const { existsSync, readFileSync, writeFileSync, rmSync } = require('node:fs');
 
 const defaultPatchesList = JSON.stringify(
   {
@@ -8,7 +8,7 @@ const defaultPatchesList = JSON.stringify(
         patches: []
       },
       {
-        name: 'music',
+        name: 'youtube.music',
         patches: []
       },
       {
@@ -46,8 +46,16 @@ function getPatchesList(pkgName) {
     readFileSync('includedPatchesList.json', 'utf8')
   );
 
-  return patchesList.packages.find((package) => package.name === pkgName)
-    .patches;
+  const package = patchesList.packages.find(
+    (package) => package.name === pkgName
+  );
+
+  if (!package) {
+    rmSync('includedPatchesList.json');
+    return [];
+  } else {
+    return package.patches;
+  }
 }
 
 /**
