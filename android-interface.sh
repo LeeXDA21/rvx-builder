@@ -51,7 +51,7 @@ error() {
 
 dload_and_install() {
   log "Downloading rvx-builder..."
-  curl -sLo rvx-builder.zip https://github.com/inotia00/rvx-builder/archive/refs/heads/revanced-extended.zip
+  curl -sLo rvx-builder.zip https://github.com/LeeXDA21/rvx-builder/archive/refs/heads/revanced-extended.zip
   log "Unzipping..."
   unzip -qqo rvx-builder.zip
   rm rvx-builder.zip
